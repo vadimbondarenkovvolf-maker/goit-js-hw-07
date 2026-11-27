@@ -24,3 +24,34 @@ const images = [
     alt: "Lighthouse Coast Sea",
   }
 ];
+/*
+Виконай завдання 2: галерея
+Створи шість карток галереї з масиву images і додай їх до ul.gallery за одну DOM-операцію.
+Знайди в DOM список ul.gallery.
+Перебери масив images і для кожного об’єкта створи <li> з вкладеним <img>.
+Перенеси значення url в атрибут src, а alt — в атрибут alt зображення.
+Спочатку підготуй усі шість елементів, а потім додай їх до ul.gallery за одну операцію.
+Додай CSS-класи для списку, карток і зображень.
+Оформи галерею за допомогою Flexbox та звір її з макетом.
+*/
+
+const gallery = document.querySelector('.gallery');
+
+const galleryItems = images.map(({ url, alt }) => {
+  const li = document.createElement('li');
+  li.classList.add('gallery-item');
+
+  const img = document.createElement('img');
+  img.classList.add('gallery-image');
+  img.src = url;
+  img.alt = alt;
+
+  li.append(img);
+
+  return li;
+});
+
+gallery.append(...galleryItems);
+
+
+
